@@ -1,0 +1,30 @@
+[build-system]
+requires      = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name        = "micado_lss_hchr"
+version     = "0.1.0"
+description = "MICADO Long-Slit Spectroscopy — High-Contrast / High-Resolution pipeline"
+readme      = "README.md"
+requires-python = ">=3.10"
+authors     = [{ name = "P. Palma-Bifani" }]
+license     = { text = "MIT" }
+
+dependencies = [
+    "numpy",
+    "astropy",
+    "scipy",
+    "matplotlib",
+    "pandas",
+    "h5py",
+    "dask[array]",
+    "configobj",
+]
+
+[project.optional-dependencies]
+dev = ["jupyter", "ipykernel", "pytest"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["micado_lss_hchr*"]
